@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a101e">
+  <meta name="referrer" content="no-referrer">
+  <title>Mines</title>
+  <meta property="og:title" content="Mines">
+  <meta property="og:image" content="./hello.jpg">
+  <link rel="icon" type="image/jpeg" href="./hel.jpg">
+  <link rel="stylesheet" href="./styles.css">
+  <script id="telegram-sdk" async src="https://telegram.org/js/telegram-web-app.js?65"></script>
+</head>
+<body>
+  <main class="screen" id="game" aria-label="Mines">
+    <div class="playfield">
+      <div class="upper">
+        <fieldset class="bombs">
+          <legend>Количество бомб</legend>
+          <div class="choices">
+            <label><input type="radio" name="bombs" value="2" checked><span>2</span></label>
+            <label><input type="radio" name="bombs" value="4"><span>4</span></label>
+            <label><input type="radio" name="bombs" value="5"><span>5</span></label>
+            <label><input type="radio" name="bombs" value="7"><span>7</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div id="board" class="board" role="table" aria-label="Поле Mines, 5 на 5"></div>
+      <div class="lower">
+        <button class="primary" id="draw" type="button">Выдать сигнал</button>
+        <p class="demo-note" id="demo-note">Нажмите «Выдать сигнал» для обновления поля.</p>
+        <label class="language-choice">
+          <select id="language-choice" aria-label="Язык / Language">
+            <option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+  </main>
+  <noscript>Включи JavaScript, чтобы открыть Mines.</noscript>
+  <script src="./app.js"></script>
+</body>
+</html>
